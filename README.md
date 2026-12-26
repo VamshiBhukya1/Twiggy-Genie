@@ -1,6 +1,7 @@
 # Twiggy Genie
 
 Twiggy Genie is an AI-powered food ordering platform built as an npm workspace monorepo.
+It provides natural language chat, MCP integration, personalized recommendations, and real-time order tracking.
 
 ## Applications
 
