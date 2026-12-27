@@ -1,308 +1,651 @@
-# TASK: Create a Premium GitHub README for Twiggy Genie
+🍽️ Twiggy Genie — AI-Powered Food Ordering Platform
 
-Repository: https://github.com/VamshiBhukya1/Twiggy-Genie
+Tagline: Your Food. Your Voice. Your Genie.
 
-I want a professional, visually impressive README.md suitable for a major hackathon submission, technical evaluators, recruiters, and developers.
-
-Do not create a generic README. Design it like a polished AI product / modern SaaS open-source project.
-
-## 1. Design inspiration
-
-Study the presentation and documentation styles of:
-
-- https://github.com/shbernal/awesome-readme
-- https://github.com/max9159/system-design
-- https://github.com/nawawwow/skills
-
-Take inspiration from their:
-- Visual hierarchy
-- Technology badges
-- Architecture diagrams
-- Mermaid visualizations
-- Section organization
-- Technical explanations
-
-Do not copy their text, branding, diagrams, or project-specific content. Create original Twiggy Genie documentation.
-
-## 2. Hero section
-
-Create an attractive opening section:
-
-# 🍽️ Twiggy Genie
-### Your Food. Your Voice. Your Genie.
-
-AI-powered conversational food ordering with MCP integration.
+Describe Twiggy Genie as an AI-powered conversational food ordering platform that connects users, AI agents and food commerce operations through Model Context Protocol (MCP).
 
 Include:
-- Centered project title and tagline.
-- Short professional introduction.
-- Relevant technology badges.
-- GitHub repository link.
-- Table of contents.
-- A visually clear explanation of what makes Twiggy Genie different.
 
-Use professional badges for technologies actually found in the repository. Do not claim unsupported CI, license, coverage, or deployment status.
+Professional project banner.
 
-## 3. Project overview
+Technology badges.
 
-Explain:
-- Problem statement.
-- Proposed solution.
-- How users interact with Genie.
-- How AI understands natural-language food requests.
-- How MCP connects AI assistants to commerce tools.
-- How backend validation protects ordering operations.
+GitHub repository link.
 
-Keep the introduction concise and compelling.
+Live demo link, only if available.
 
-## 4. Technology stack
+Table of contents.
 
-Inspect package.json files, source code, configuration, and deployment files.
+Short project introduction.
 
-Create a polished technology table with categories:
+Main project highlights.
 
-| Layer | Technology | Purpose |
-| Frontend | Actual framework and libraries | User interface |
-| Backend | Actual framework and runtime | Commerce API |
-| Database | Actual database | Persistent storage |
-| AI | Actual provider and model | Conversational intelligence |
-| MCP | Actual MCP SDK and transport | AI tool integration |
-| Authentication | Actual implementation | User security |
-| Styling | Actual CSS framework | Interface design |
-| Testing | Actual test frameworks | Quality assurance |
-| Deployment | Actual platforms | Hosting |
-
-Use technology logos or attractive badges where appropriate.
-
-Never add a technology just because it is popular.
-
-## 5. Architecture diagrams
-
-This is especially important. Include GitHub-renderable Mermaid diagrams directly in README.md.
-
-### A. High-level system architecture
-
-Show:
-
-User
-→ React frontend
-→ Authentication / Chat interface
-→ Genie AI agent
-→ AI provider
-→ MCP server
-→ Commerce tools
-→ Commerce API
-→ MongoDB and official dataset
-
-Show the real request and response relationships. Do not imply that every request follows this exact path if the implementation differs.
-
-### B. AI agent workflow
-
-Show:
-1. User sends a natural-language request.
-2. Agent interprets the intent.
-3. Agent retrieves user preferences.
-4. Agent selects relevant tools.
-5. Backend validates constraints.
-6. Results return to the agent.
-7. Genie responds to the user.
-
-### C. MCP architecture
-
-Show the actual MCP server, authentication, transport and implemented tools.
-
-Include these eight tools only if they exist:
-- search_restaurants
-- get_menu
-- add_to_cart
-- view_cart
-- preview_order
-- place_order
-- track_order
-- cancel_order
-
-### D. Food ordering sequence diagram
-
-Create a sequence diagram:
-
-User → Genie → Agent → MCP → Commerce API → Database
-
-Show restaurant discovery, dish selection, cart update, order preview, user confirmation, order placement and response.
-
-### E. Database ER diagram
-
-Document actual relationships between:
-- User
-- Profile
-- Restaurant
-- Dish
-- Cart
-- CartItem
-- Order
-- OrderItem
-- Conversation
-- OrderConfirmation
-
-Only show entities and relationships that exist in the actual implementation.
-
-### F. Order lifecycle diagram
-
-Show the actual order states and permitted transitions.
-
-### G. Deployment architecture
-
-Show the actual frontend, API, MCP server, AI provider and database deployment arrangement. If a component is only configured locally, label it accordingly.
-
-## 6. Features
-
-Create an attractive feature section using headings and concise descriptions.
-
-Document implemented features such as:
-- AI-powered food discovery.
-- Natural-language conversational ordering.
-- Restaurant and menu search.
-- Personalized recommendations.
-- Dietary preferences and allergy restrictions.
-- Cart management.
-- Order preview and explicit confirmation.
-- Order tracking.
-- Nutrition information.
-- MCP integration.
-- English voice chat.
-
-Verify each feature before including it. Clearly mark incomplete features.
-
-## 7. Application screenshots
-
-Inspect the repository for actual screenshots.
-
-If screenshots exist:
-- Create a clean screenshot gallery.
-- Use consistent widths.
-- Add short captions.
-- Show restaurant discovery, Genie chat, cart, profile and order tracking where available.
-
-If screenshots do not exist, do not generate fake screenshots. Create a clear placeholder comment in the documentation explaining where genuine screenshots can be added.
-
-## 8. Project structure
-
-Inspect the actual folder structure and show a clean directory tree.
-
-Explain the purpose of important folders and packages.
-
-Do not invent folder names.
-
-## 9. Installation and local setup
-
-Provide accurate instructions for:
-
-- Prerequisites.
-- Cloning the repository.
-- Installing dependencies.
-- Configuring environment variables.
-- Setting up MongoDB.
-- Loading the official dataset.
-- Running the frontend.
-- Running the Commerce API.
-- Running the MCP server.
-- Running tests.
-
-Check every command against the real package scripts.
-
-Add a safe `.env.example` only if one does not already exist. Never expose secrets.
-
-## 10. API and MCP documentation
-
-Document actual API routes and the eight MCP tools, where implemented.
-
-For each MCP tool, show:
-- Tool name.
-- Purpose.
-- Important input parameters.
-- Expected output.
-- Validation or safety behavior.
-
-Use concise examples based on actual schemas.
-
-## 11. Security and reliability
+2. Overview and problem statement
 
 Explain:
-- Authentication.
-- Password security.
-- User-level data ownership.
-- Dietary and allergy validation.
-- Budget validation.
-- Server-side price verification.
-- Order confirmation.
-- MCP authorization.
-- Prompt injection handling.
-- Error handling.
 
-Do not claim complete security if any controls are incomplete.
+Traditional food ordering problems.
 
-## 12. Evaluation and testing
+Why conversational food ordering is useful.
 
-Document actual test commands and verified results.
+How Twiggy Genie solves the problem.
 
-Include a table for:
-- Unit tests.
-- API integration tests.
-- MCP integration tests.
-- Agent multi-turn tests.
-- Guardrail tests.
-- Evaluation runner.
+How users interact naturally with an AI food assistant.
 
-Never fabricate accuracy, latency, success rates, or coverage numbers.
+How MCP allows AI assistants to access commerce functionality.
 
-## 13. AI usage and design decisions
+How user preferences and backend validation work together.
+
+3. Complete feature list
+
+Use numbered sections with detailed explanations, similar to the CareerLens reference.
+
+Organize the actual implemented features into categories:
+
+Food Discovery
+
+Restaurant discovery.
+
+Dish search.
+
+Cuisine and city filters.
+
+Rating and price filtering.
+
+Restaurant menu exploration.
+
+Delivery information.
+
+AI Conversational Ordering
+
+Natural-language food search.
+
+Multi-turn conversations.
+
+Context-aware requests.
+
+Smart recommendations.
+
+Dietary preference awareness.
+
+Nutrition information and comparisons, if implemented.
+
+User Management
+
+Registration and login.
+
+User profile management.
+
+Dietary preferences.
+
+Allergy preferences.
+
+Saved delivery address.
+
+Budget preferences.
+
+Cart and Commerce
+
+Persistent cart.
+
+Add, remove and update cart items.
+
+Order preview.
+
+Confirmation before ordering.
+
+Order placement.
+
+Order tracking.
+
+Order cancellation.
+
+MCP Integration
+
+Remote MCP server.
+
+Streamable HTTP transport.
+
+Bearer-token authentication.
+
+Commerce tool integration.
+
+AI assistant interoperability.
+
+Safety and Reliability
+
+Allergy and diet restrictions.
+
+Budget validation.
+
+Prompt injection protection.
+
+User-level data isolation.
+
+Price and availability validation.
+
+Explicit order confirmation.
+
+Voice Chat
+
+English speech-to-text and text-to-speech, only if implemented.
+
+For every feature, provide a short explanation of how it works and its technical implementation.
+
+Do not claim incomplete features as completed.
+
+4. Complete System Architecture
+
+This is the most important section.
+
+Create a large professional architecture diagram using box-style architecture blocks, similar to the reference README.
+
+Show distinct layers:
+
+Client Layer
+
+React
+
+TypeScript
+
+Vite
+
+Tailwind CSS
+
+Genie chat interface
+
+Restaurant discovery
+
+User profile
+
+Cart and order interface
+
+Application Layer
+
+Express API
+
+Authentication routes
+
+Profile routes
+
+Restaurant and dish search
+
+Cart and checkout
+
+Order management
+
+Nutrition and recommendation routes, if implemented
+
+AI Agent Layer
+
+Natural-language understanding
+
+Conversation context
+
+Intent extraction
+
+Tool selection
+
+Multi-turn interaction
+
+Response generation
+
+MCP Integration Layer
+
+MCP server
+
+Streamable HTTP transport
+
+Bearer authentication
+
+Commerce tools
+
+Data Layer
+
+MongoDB Atlas
+
+User profiles
+
+Carts
+
+Orders
+
+Conversations
+
+Official restaurant and dish dataset
+
+External Services
+
+Gemini AI provider actually used
+
+Deployment platforms actually configured
+
+Other external services found in the codebase
+
+Show request and response directions clearly.
+
+5. Additional architecture diagrams
+
+Create detailed diagrams for:
+
+A. High-level system architecture.
+
+B. Genie AI agent execution workflow.
+
+C. MCP server architecture and tool execution.
+
+D. Restaurant and dish discovery flow.
+
+E. Complete food ordering sequence:
+User → Genie → AI agent → MCP → Commerce API → MongoDB.
+
+F. Authentication and user profile flow.
+
+G. Cart and checkout workflow.
+
+H. Order lifecycle:
+PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED.
+
+I. Database entity relationship diagram.
+
+J. Deployment architecture.
+
+Use Mermaid where it makes diagrams clearer. Use well-organized ASCII box diagrams for the large layered architecture. Ensure GitHub can render the diagrams.
+
+6. AI Features Deep Dive
+
+Explain the real AI implementation:
+
+User message processing.
+
+Intent detection.
+
+Search tool selection.
+
+Context management.
+
+Tool argument generation.
+
+MCP tool invocation.
+
+Backend response handling.
+
+Final natural-language response.
+
+Multi-turn conversation handling.
+
+Clarification before ambiguous actions.
+
+Explicit confirmation before order placement.
+
+Explain which operations are performed by AI and which are enforced deterministically by backend logic.
+
+7. MCP Tools Deep Dive
+
+Document the eight required commerce tools if implemented:
+
+search_restaurants
+
+get_menu
+
+add_to_cart
+
+view_cart
+
+preview_order
+
+place_order
+
+track_order
+
+cancel_order
+
+For each tool explain:
+
+Purpose.
+
+Input parameters.
+
+Output.
+
+Authentication.
+
+Validation.
+
+Example usage.
+
+Do not invent schemas. Read the actual MCP implementation.
+
+8. Complete Technology Stack
+
+Present a detailed technology stack in the same categorized style as the reference.
+
+Frontend Technologies
+
+Actual framework.
+
+TypeScript.
+
+Styling framework.
+
+UI components.
+
+State management.
+
+API communication.
+
+Backend Technologies
+
+Node.js.
+
+Express.
+
+TypeScript.
+
+Validation libraries.
+
+Authentication libraries.
+
+Database
+
+MongoDB.
+
+Mongoose or actual database driver.
+
+Data models.
+
+Indexes and relationships.
+
+AI and Agent Technologies
+
+Actual Gemini model/provider.
+
+AI SDK.
+
+Agent implementation.
+
+Tool calling.
+
+Conversation management.
+
+MCP Technologies
+
+Official MCP SDK.
+
+Streamable HTTP.
+
+Authentication.
+
+Tool schemas.
+
+Testing and Development
+
+Test framework.
+
+TypeScript.
+
+ESLint.
+
+Formatting.
+
+Git and GitHub.
+
+Deployment and Infrastructure
+
+Actual frontend host.
+
+Actual backend host.
+
+MongoDB Atlas.
+
+Environment configuration.
+
+Use official technology badges and logos where appropriate.
+
+9. Project Structure
+
+Inspect the real repository and create a detailed directory tree.
+
+Explain every important directory and file.
+
+Include:
+
+Frontend.
+
+API.
+
+MCP server.
+
+Shared packages.
+
+Database models.
+
+Dataset.
+
+Tests.
+
+Evaluation runner.
+
+Documentation.
+
+Never invent files or folders.
+
+10. Database Architecture
+
+Explain the actual data models and relationships:
+
+User.
+
+Profile.
+
+Restaurant.
+
+Dish.
+
+Cart.
+
+Cart item.
+
+Order.
+
+Order item.
+
+Conversation.
+
+Confirmation record.
+
+Include important fields, ownership, validation and indexes where present.
+
+11. Security and Guardrails
+
+Document:
+
+Password hashing.
+
+Authentication.
+
+Bearer-token authorization.
+
+User-level data isolation.
+
+Diet restrictions.
+
+Allergy checks.
+
+Budget enforcement.
+
+Prompt injection protection.
+
+Price verification.
+
+Restaurant availability.
+
+Confirmation ID validation.
+
+Confirmation expiry and replay protection.
+
+Clearly explain incomplete safeguards and dataset limitations.
+
+12. Getting Started
+
+Provide complete installation instructions:
+
+Prerequisites.
+
+Clone repository.
+
+Install dependencies.
+
+Configure environment.
+
+Configure MongoDB.
+
+Load official dataset.
+
+Start frontend.
+
+Start Commerce API.
+
+Start MCP server.
+
+Run tests.
+
+Use actual commands from the project.
+
+13. API and MCP Documentation
+
+Include actual endpoint tables and MCP tool tables.
+
+Document request examples and response examples only when supported by the source code.
+
+14. Testing and Evaluation
 
 Explain:
-- What the AI model does.
-- What deterministic backend logic does.
-- Why MCP is used.
-- Why the AI agent cannot directly access MongoDB.
-- How the system handles missing ingredient and nutrition data.
-- Important design trade-offs.
 
-## 14. Roadmap and contribution
+Unit tests.
 
-Include a realistic roadmap based on incomplete or planned features.
+API integration tests.
 
-Add contribution instructions and license information only where supported by the repository.
+MCP integration tests.
 
-## 15. Visual quality requirements
+Agent multi-turn tests.
 
-- Professional SaaS-style documentation.
-- Clean spacing and consistent headings.
-- GitHub-renderable Mermaid diagrams.
-- Technology logos and badges.
-- Useful tables.
-- Short paragraphs.
-- No excessive emojis.
-- No walls of text.
-- No fabricated screenshots or metrics.
-- No unnecessary repeated information.
-- Test all relative links and image paths.
+Guardrail tests.
 
-## STRICT RULES
+Evaluation runner.
 
-1. Inspect the complete existing repository first.
-2. Do not modify application source code.
-3. Do not modify APIs, MCP tools, database schemas or business logic.
-4. Do not invent features or claim unverified functionality.
-5. Do not expose credentials or secrets.
-6. Preserve accurate existing README information.
-7. Modify README.md only, unless an additional genuine screenshot or diagram asset is necessary.
-8. Do not create a second project or Git repository.
+Actual verified test results.
 
-## FINAL RESULT
+Do not fabricate test counts or performance metrics.
 
-The README should make a technical evaluator understand within 30 seconds:
+15. Deployment
 
-- What Twiggy Genie does.
-- Why it uses AI and MCP.
-- How its architecture works.
-- Which technologies it uses.
-- How a developer can run it.
+Explain the actual deployment arrangement:
 
-Finally, validate Markdown and Mermaid syntax, inspect all links and report exactly what was changed.
+Frontend hosting.
+
+API hosting.
+
+MCP hosting.
+
+MongoDB Atlas.
+
+AI provider configuration.
+
+Production environment variables.
+
+Add a deployment diagram.
+
+16. Troubleshooting
+
+Document common real project issues:
+
+MongoDB connection errors.
+
+API unavailable.
+
+AI provider errors.
+
+MCP connection problems.
+
+Authentication errors.
+
+Dataset loading issues.
+
+Missing environment variables.
+
+Include solutions only when supported by the actual configuration.
+
+17. Roadmap
+
+List incomplete and planned improvements separately from completed features.
+
+18. Credits and License
+
+Add technology acknowledgements and license information only when appropriate.
+
+Visual design requirements
+
+Follow the reference README's detailed documentation style:
+
+Professional project branding.
+
+Large, well-structured sections.
+
+Numbered feature explanations.
+
+Layered architecture diagrams.
+
+Detailed technology descriptions.
+
+Clear folder tree.
+
+Useful tables.
+
+Consistent icons and headings.
+
+Attractive badges.
+
+GitHub-compatible Markdown.
+
+No unnecessary repeated information.
+
+Strict instructions
+
+Inspect the entire existing repository first.
+
+Use the actual implementation as the source of truth.
+
+Do not modify application code.
+
+Do not invent APIs, schemas, features, screenshots, metrics or credentials.
+
+Preserve useful existing documentation.
+
+Do not expose .env values or secrets.
+
+Create original diagrams for Twiggy Genie.
+
+Do not copy CareerLens content.
+
+Modify README.md as the primary deliverable.
+
+Do not create a second repository or project.
+
+Final quality check
+
+Before finishing:
+
+Validate every Mermaid diagram.
+
+Verify all file paths.
+
+Verify setup commands.
+
+Verify technology names and versions.
+
+Check internal links.
+
+Check badges.
+
+Ensure the architecture matches the real implementation.
