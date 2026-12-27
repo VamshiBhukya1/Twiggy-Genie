@@ -1,175 +1,308 @@
-# Twiggy Genie
+# TASK: Create a Premium GitHub README for Twiggy Genie
 
-Twiggy Genie is an AI-powered food ordering platform built as an npm workspace monorepo.
-It provides natural language chat, MCP integration, personalized recommendations, and real-time order tracking.
+Repository: https://github.com/VamshiBhukya1/Twiggy-Genie
 
-## Applications
+I want a professional, visually impressive README.md suitable for a major hackathon submission, technical evaluators, recruiters, and developers.
 
-- `apps/web`: React, Vite, TypeScript, and Tailwind CSS frontend.
-- `apps/api`: Express REST API with MongoDB/Mongoose integration.
-- `apps/mcp-server`: official TypeScript Model Context Protocol server.
+Do not create a generic README. Design it like a polished AI product / modern SaaS open-source project.
 
-## Shared packages
+## 1. Design inspiration
 
-- `packages/shared`: common types, Zod schemas, and constants.
-- `packages/database`: MongoDB connection and shared data-access structure.
+Study the presentation and documentation styles of:
 
-## Setup
+- https://github.com/shbernal/awesome-readme
+- https://github.com/max9159/system-design
+- https://github.com/nawawwow/skills
 
-1. Use Node.js 20 or newer.
-2. Run `npm install`.
-3. If neither `.env` nor `apps/api/.env` exists, copy `.env.example` to `.env`; otherwise preserve existing values. Set `MONGODB_URI` from your local configuration without replacing an existing Atlas URI. Use a private, random `JWT_SECRET` of at least 32 characters. An inherited process variable takes precedence; otherwise `apps/api/.env` takes precedence over the root `.env`.
-4. Start all applications with `npm run dev`.
+Take inspiration from their:
+- Visual hierarchy
+- Technology badges
+- Architecture diagrams
+- Mermaid visualizations
+- Section organization
+- Technical explanations
 
-The REST API health endpoint is `http://localhost:4000/api/health`. Database-backed endpoints return `503` until `MONGODB_URI` is configured and MongoDB connects. The web app runs on `http://localhost:5173`.
+Do not copy their text, branding, diagrams, or project-specific content. Create original Twiggy Genie documentation.
 
-### MongoDB DNS configuration
+## 2. Hero section
 
-Atlas `mongodb+srv://` discovery uses Node's process-wide DNS resolver. If the machine's configured resolver refuses Node SRV requests, set the API-only `MONGODB_DNS_SERVERS` to a comma-separated list of DNS resolver IP addresses reachable from that environment (for example, `8.8.8.8,1.1.1.1`). The setting is applied before Mongoose connects and does not affect frontend DNS. Leave it unset when the host resolver works. For production, set `MONGODB_URI`, `JWT_SECRET`, and any required `MONGODB_DNS_SERVERS` as hosting-provider API environment variables; allow the deployed API's outbound IP addresses in Atlas Network Access. Do not use `VITE_` names for secrets. `/api/health` reports `database: connected` only after Mongoose establishes a real connection.
+Create an attractive opening section:
 
-## Data and evaluation structure
+# 🍽️ Twiggy Genie
+### Your Food. Your Voice. Your Genie.
 
-- `twiggy_genie_v1/`: original competition JSON/CSV files. The importer also checks `dataset/` when the source files are placed there.
-- `evals/`: automated evaluation scenarios and fixtures.
+AI-powered conversational food ordering with MCP integration.
 
-The API integration suite runs 25 official `twiggy_genie_v1/intents.json` cases through the Genie orchestration and authenticated Commerce MCP tools against an isolated MongoDB replica set. The repeatable report is written to `evals/official-intent-report.json`. The latest recorded run (2026-12-26) passed 25/25 intents (100%), with 0 constraint violations, 13 safe no-match outcomes, 0.76 average tool calls, 99.92 ms average latency, and $0 estimated model cost. This run uses a deterministic model adapter to exercise the real agent/tool path, so latency and cost do not represent a live Gemini deployment. Re-run with `npm.cmd test -w @twiggy/api -- -t "runs 25 official dataset intents"`.
+Include:
+- Centered project title and tagline.
+- Short professional introduction.
+- Relevant technology badges.
+- GitHub repository link.
+- Table of contents.
+- A visually clear explanation of what makes Twiggy Genie different.
 
-- `tests/`: integration and cross-application tests.
+Use professional badges for technologies actually found in the repository. Do not claim unsupported CI, license, coverage, or deployment status.
 
-The dataset importer validates both JSON and CSV records, checks their relationships, and performs non-destructive upserts:
+## 3. Project overview
 
-```powershell
-npm run import:dataset -w @twiggy/api
-```
+Explain:
+- Problem statement.
+- Proposed solution.
+- How users interact with Genie.
+- How AI understands natural-language food requests.
+- How MCP connects AI assistants to commerce tools.
+- How backend validation protects ordering operations.
 
-Set `DATASET_DIR` to use another directory. To run backend integration tests against a temporary MongoDB instance, use `npm run test -w @twiggy/api`.
+Keep the introduction concise and compelling.
 
-The JSON and CSV files match across all source fields and IDs. The dataset README describes `spice_level` as 1–5, but 430 original dish records use 0; the importer preserves these source values and the stored schema accepts 0–5.
+## 4. Technology stack
 
-The Commerce API includes `POST /api/eval/token` for evaluation-only identities; customer `POST /api/auth/signup`, `POST /api/auth/login`, `GET /api/auth/me`, and `PATCH /api/auth/me`; restaurant facets/search/details/menus; user-owned cart read/add/update/remove; and order preview, explicit placement, listing/tracking, and cancellation. The web app offers customer registration/login, profile and delivery-address editing, cart management, order preview, explicit confirmation, tracking, and eligible cancellation. Customer Bearer tokens are persisted in browser local storage for refresh recovery and cleared on logout; evaluation-token creation is an explicit API workflow and normal customer UI navigation and authentication do not call it. Evaluation preferences may be stored in session storage, but evaluation tokens are never stored there. Orders above ₹2,000 require a second explicit confirmation. Profile addresses may omit coordinates, but order previews require valid latitude and longitude; restaurant discovery remains available without them. When coordinates are present, ETA uses straight-line distance and the configured average delivery speed (20 km/h by default); connect a routing provider for road-based estimates. Dataset descriptions are stored and returned only as untrusted text data and never influence authorization or order rules. The MCP HTTP server delegates commerce operations to these same authenticated API endpoints.
+Inspect package.json files, source code, configuration, and deployment files.
 
-## Remote MCP server
+Create a polished technology table with categories:
 
-The remote MCP endpoint is `http://localhost:4001/mcp` by default and uses the official Streamable HTTP transport with stateful sessions. Start all applications with `npm run dev`, or start the MCP server alone with `npm run dev:mcp`. The API and database must also be running for commerce tools to work.
+| Layer | Technology | Purpose |
+| Frontend | Actual framework and libraries | User interface |
+| Backend | Actual framework and runtime | Commerce API |
+| Database | Actual database | Persistent storage |
+| AI | Actual provider and model | Conversational intelligence |
+| MCP | Actual MCP SDK and transport | AI tool integration |
+| Authentication | Actual implementation | User security |
+| Styling | Actual CSS framework | Interface design |
+| Testing | Actual test frameworks | Quality assurance |
+| Deployment | Actual platforms | Hosting |
 
-The MCP server requires a valid Commerce API Bearer token on every HTTP request. It validates the token through `GET /api/auth/me`, binds each in-memory session to the authenticated user, and forwards that same token to the API. Tool arguments never select a user. Invalid, expired, or revoked credentials receive HTTP 401; cross-user session reuse is rejected. `POST /api/auth/logout` increments the user's token version and revokes all previously issued bearer tokens for that user. Session state is process-local, so a multi-instance deployment needs sticky routing or shared session storage.
+Use technology logos or attractive badges where appropriate.
 
-Configure these values in the local `.env` (do not put database credentials in frontend settings):
+Never add a technology just because it is popular.
 
-- `MCP_PORT`: MCP HTTP listener port (default `4001`).
-- `MCP_HOST`: bind address (default `127.0.0.1`). If binding beyond localhost, set `MCP_ALLOWED_HOSTS` to the trusted hostnames.
-- `COMMERCE_API_BASE_URL`: trusted Commerce API origin (default example `http://localhost:4000`).
-- `MCP_ALLOWED_HOSTS`: comma-separated allowed hostnames for DNS-rebinding protection.
-- `MCP_ALLOWED_ORIGINS`: comma-separated browser origins; the defaults allow local MCP Inspector.
+## 5. Architecture diagrams
 
-### Evaluation token and connection
+This is especially important. Include GitHub-renderable Mermaid diagrams directly in README.md.
 
-Profile addresses may omit coordinates, but order previews require valid latitude and longitude. Restaurant discovery and menu browsing remain available without coordinates.
+### A. High-level system architecture
 
-Create a fresh evaluation identity using the Commerce API:
+Show:
 
-```http
-POST http://localhost:4000/api/eval/token
-Content-Type: application/json
+User
+→ React frontend
+→ Authentication / Chat interface
+→ Genie AI agent
+→ AI provider
+→ MCP server
+→ Commerce tools
+→ Commerce API
+→ MongoDB and official dataset
 
-{
-  "diet": "veg",
-  "allergens": ["peanuts"],
-  "city": "Hyderabad",
-  "budget": 500
-}
-```
+Show the real request and response relationships. Do not imply that every request follows this exact path if the implementation differs.
 
-Use the returned token to connect to `http://localhost:4001/mcp` with:
+### B. AI agent workflow
 
-```http
-Authorization: Bearer <token>
-```
+Show:
+1. User sends a natural-language request.
+2. Agent interprets the intent.
+3. Agent retrieves user preferences.
+4. Agent selects relevant tools.
+5. Backend validates constraints.
+6. Results return to the agent.
+7. Genie responds to the user.
 
-MCP Inspector can connect using its Streamable HTTP transport with endpoint `http://localhost:4001/mcp` and the Bearer token above. If Inspector's browser origin differs from the defaults, add that exact origin to `MCP_ALLOWED_ORIGINS`. The integration suite also exercises the endpoint using the official TypeScript MCP `Client` and `StreamableHTTPClientTransport`.
+### C. MCP architecture
 
-For an external client using the official TypeScript SDK, set `MCP_SERVER_URL` to `http://localhost:4001/mcp` (or your deployed `/mcp` URL) and `MCP_BEARER_TOKEN` to the returned token. Then connect and inspect tools:
+Show the actual MCP server, authentication, transport and implemented tools.
 
-```ts
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+Include these eight tools only if they exist:
+- search_restaurants
+- get_menu
+- add_to_cart
+- view_cart
+- preview_order
+- place_order
+- track_order
+- cancel_order
 
-const transport = new StreamableHTTPClientTransport(new URL(process.env.MCP_SERVER_URL!), {
-  requestInit: {
-    headers: { Authorization: `Bearer ${process.env.MCP_BEARER_TOKEN}` },
-  },
-});
-const client = new Client({ name: "external-twiggy-client", version: "1.0.0" });
-await client.connect(transport);
-const { tools } = await client.listTools();
-console.log(
-  tools.map(({ name, inputSchema, outputSchema }) => ({ name, inputSchema, outputSchema })),
-);
-```
+### D. Food ordering sequence diagram
 
-To test safely, call `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, and `preview_order` first. Inspect the exact preview and confirmation ID. Only call `place_order` after the user explicitly confirms that preview; then use `track_order` to verify it and call `cancel_order` only while cancellation is allowed. The local protocol integration test uses the official SDK client over the running Streamable HTTP endpoint and covers all eight commerce tools, validation errors, ownership isolation, and confirmation replay/expiry.
+Create a sequence diagram:
 
-### Commerce tools
+User → Genie → Agent → MCP → Commerce API → Database
 
-Every tool uses the authenticated user's stored dietary/allergen preferences and the Commerce API's trusted validations. Restaurant/menu descriptions remain untrusted data.
+Show restaurant discovery, dish selection, cart update, order preview, user confirmation, order placement and response.
 
-| Tool                 | Input                                                                                                                                                                                                                     |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `search_restaurants` | Optional `city`, `cuisine`, `diet` (`veg`, `jain`, `eggetarian`, `nonveg`), `budget`, minimum `rating`, `max_eta`, `query`, and `delivery_address` for ETA filtering. Results are real API records.                       |
-| `get_menu`           | `restaurant_id`; optional `category`, `diet`, `vegetarian`, `jain_friendly`. Jain status is shown only when explicitly verified in the dataset.                                                                           |
-| `add_to_cart`        | `restaurant_id`, `dish_id`, `quantity` (1–99), optional `customization` note. Does not place an order.                                                                                                                    |
-| `view_cart`          | No arguments; returns only the current authenticated user's cart and its price breakdown.                                                                                                                                 |
-| `preview_order`      | Optional `delivery_address`; returns a complete preview and short-lived confirmation ID. No order is placed.                                                                                                              |
-| `place_order`        | `confirmation_id` from a preview and `confirmed: true` only after the user explicitly authorizes that exact preview; optional `reconfirmed`. Totals above ₹2,000 require a second reviewed call with `reconfirmed: true`. |
-| `track_order`        | `order_id` belonging to the authenticated user.                                                                                                                                                                           |
-| `cancel_order`       | Owned `order_id`; optional cancellation `reason`. API lifecycle rules determine eligibility.                                                                                                                              |
+### E. Database ER diagram
 
-Restaurant discovery evaluates `open_hours` against `Asia/Kolkata` at request time and also requires the dataset `is_open` operator-availability flag. Price-band selection means “this band or cheaper”; exact dish affordability uses current menu prices and the authenticated user's saved budget. Biryani and other dish-name searches filter on available menu item names before returning restaurants.
+Document actual relationships between:
+- User
+- Profile
+- Restaurant
+- Dish
+- Cart
+- CartItem
+- Order
+- OrderItem
+- Conversation
+- OrderConfirmation
 
-Confirmation IDs are cryptographically random, returned only in a successful preview, stored as hashes, bound to the user and cart, expire after 10 minutes, and are consumed atomically with order creation. Cart/order totals currently use zero delivery fees and taxes because no charge policy is configured.
+Only show entities and relationships that exist in the actual implementation.
 
-Order previews require valid delivery coordinates. Distance uses the Haversine formula with a 6,371 km earth radius. ETA uses the longest preparation time among the cart items (items can prepare in parallel) plus `ceil(distance_km / DELIVERY_SPEED_KMH * 60)` travel minutes. `DELIVERY_SPEED_KMH` defaults to 20 km/h and accepts values greater than 0 through 100. The preview includes the calculation inputs; discovery remains available without a delivery location and omits ETA in that case.
+### F. Order lifecycle diagram
 
-The integration tests use an in-memory replica set and the official source dataset; run them with `npm test -w @twiggy/mcp-server`. No live Atlas URI is required for these tests.
+Show the actual order states and permitted transitions.
 
-## Browser journey tests
+### G. Deployment architecture
 
-Install the Playwright Chromium browser once with `npm run test:e2e:install`, then run `npm run test:e2e`. The browser suite launches the real Vite frontend and API against an isolated in-memory MongoDB replica set, imports the checked-in dataset, and resets test accounts and commerce records between cases. It does not use the configured Atlas database. Failure screenshots and traces are written under `test-results/e2e`; an HTML report is written under `test-results/e2e-report`.
+Show the actual frontend, API, MCP server, AI provider and database deployment arrangement. If a component is only configured locally, label it accordingly.
 
-## Scripts
+## 6. Features
 
-- `npm run dev`: run web, API, and MCP server together.
-- `npm run build`: build every workspace.
-- `npm run typecheck`: type-check every workspace.
-- `npm run lint`: lint the repository.
-- `npm run format`: format source files.
-- `npm test`: run workspace test suites.
-- `npm run test:chat`: run deterministic chat-agent integration scenarios through the authenticated MCP server and an isolated in-memory MongoDB replica set.
+Create an attractive feature section using headings and concise descriptions.
 
-## Gemini and MCP chat
+Document implemented features such as:
+- AI-powered food discovery.
+- Natural-language conversational ordering.
+- Restaurant and menu search.
+- Personalized recommendations.
+- Dietary preferences and allergy restrictions.
+- Cart management.
+- Order preview and explicit confirmation.
+- Order tracking.
+- Nutrition information.
+- MCP integration.
+- English voice chat.
 
-The API exposes `POST /api/chat` and requires a valid Bearer token. It maintains conversation history in MongoDB and connects Gemini to the authenticated Streamable HTTP MCP endpoint at `MCP_URL`.
+Verify each feature before including it. Clearly mark incomplete features.
 
-Required backend environment variables:
+## 7. Application screenshots
 
-- `GEMINI_API_KEY`: official Gemini API key.
-- `GOOGLE_MAPS_GEOCODING_API_KEY`: server-only Google Geocoding API key used when a signed-in customer searches for and selects a delivery address. Restrict this key to the API host and the Geocoding API.
-- `GEMINI_MODEL`: optional Gemini model; defaults to `gemini-3.8-flash`.
-- `MCP_URL`: MCP endpoint; defaults to `http://127.0.0.1:4001/mcp`.
-- `MONGODB_URI`: MongoDB Atlas connection string.
-- `MONGODB_DNS_SERVERS`: optional comma-separated DNS server IPs for MongoDB SRV lookup when Node's default resolver is unavailable.
-- `MONGODB_SERVER_SELECTION_TIMEOUT_MS`: optional per-attempt MongoDB selection timeout (1–120 seconds, default 10 seconds).
-- `MONGODB_RETRY_DELAY_MS`: optional delay between initial/recovery attempts (1–60 seconds, default 5 seconds).
+Inspect the repository for actual screenshots.
 
-Customer signup and login use the MongoDB user model, salted `scrypt` password hashes, and signed HS256 access tokens. Customer tokens are persisted by the frontend and revalidated against `/api/auth/me` after reload. Customer profile fields, including diet, allergens, city, budget, address, and optional phone, are saved through authenticated API routes. Password hashes are excluded from normal model reads and API responses.
+If screenshots exist:
+- Create a clean screenshot gallery.
+- Use consistent widths.
+- Add short captions.
+- Show restaurant discovery, Genie chat, cart, profile and order tracking where available.
 
-### MongoDB development and production
+If screenshots do not exist, do not generate fake screenshots. Create a clear placeholder comment in the documentation explaining where genuine screenshots can be added.
 
-- The API uses the official Atlas `mongodb+srv://` URI from `MONGODB_URI` by default. Atlas SRV connections enable TLS by default; the API does not disable TLS.
-- Node performs SRV/TXT lookups through its process-wide DNS resolver. On Windows networks where Node's resolver fails while PowerShell DNS works, set the backend-only `MONGODB_DNS_SERVERS` to comma-separated DNS IPs that the Node process can reach. The API applies this explicit setting before connecting. It affects DNS inside the API process only. Local development may set it in `apps/api/.env`; the configured local resolver list belongs in that ignored file. Leave the variable unset if the host's resolver works.
-- If SRV lookup is unavailable on a host, copy Atlas's **standard connection string** from Atlas and use it as `MONGODB_URI`. It is a `mongodb://` seed-list URI with Atlas-provided hosts, replica-set name, TLS, and authentication options. Do not hand-build the host list or guess replica-set options.
-- `NODE_ENV=production` disables loading local `.env` files. Set backend variables in the hosting provider: `NODE_ENV`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, `PORT`, and (when needed) `MONGODB_DNS_SERVERS`, `MONGODB_SERVER_SELECTION_TIMEOUT_MS`, and `MONGODB_RETRY_DELAY_MS`. Add `GEMINI_API_KEY`, `GEMINI_MODEL`, `MCP_URL`, `MCP_PORT`, `MCP_HOST`, `COMMERCE_API_BASE_URL`, `MCP_ALLOWED_HOSTS`, and `MCP_ALLOWED_ORIGINS` for Genie/MCP deployment.
-- In Atlas **Network Access**, allow the deployed API's outbound IP addresses (or the hosting provider's documented egress range). A laptop IP allowlist entry does not authorize a hosted API. Keep `MONGODB_URI` and `JWT_SECRET` in backend environment settings; never use `VITE_` prefixes for them.
-- The API starts its health endpoint immediately and retries an unavailable database. `/api/health` reports `connected` only after Mongoose establishes a real connection. After a connection succeeds, Mongoose's driver monitors the topology and reconnects as servers become reachable.
+## 8. Project structure
 
-Gemini uses the official `@google/genai` SDK. Its tool calls are executed through MCP and the authenticated Commerce API. Recommendation cards use returned restaurant and dish records, exclude closed restaurants and unavailable dishes, and show ratings from the dataset. Delivery time is shown only when the Commerce API has enough location data to calculate it.
+Inspect the actual folder structure and show a clean directory tree.
+
+Explain the purpose of important folders and packages.
+
+Do not invent folder names.
+
+## 9. Installation and local setup
+
+Provide accurate instructions for:
+
+- Prerequisites.
+- Cloning the repository.
+- Installing dependencies.
+- Configuring environment variables.
+- Setting up MongoDB.
+- Loading the official dataset.
+- Running the frontend.
+- Running the Commerce API.
+- Running the MCP server.
+- Running tests.
+
+Check every command against the real package scripts.
+
+Add a safe `.env.example` only if one does not already exist. Never expose secrets.
+
+## 10. API and MCP documentation
+
+Document actual API routes and the eight MCP tools, where implemented.
+
+For each MCP tool, show:
+- Tool name.
+- Purpose.
+- Important input parameters.
+- Expected output.
+- Validation or safety behavior.
+
+Use concise examples based on actual schemas.
+
+## 11. Security and reliability
+
+Explain:
+- Authentication.
+- Password security.
+- User-level data ownership.
+- Dietary and allergy validation.
+- Budget validation.
+- Server-side price verification.
+- Order confirmation.
+- MCP authorization.
+- Prompt injection handling.
+- Error handling.
+
+Do not claim complete security if any controls are incomplete.
+
+## 12. Evaluation and testing
+
+Document actual test commands and verified results.
+
+Include a table for:
+- Unit tests.
+- API integration tests.
+- MCP integration tests.
+- Agent multi-turn tests.
+- Guardrail tests.
+- Evaluation runner.
+
+Never fabricate accuracy, latency, success rates, or coverage numbers.
+
+## 13. AI usage and design decisions
+
+Explain:
+- What the AI model does.
+- What deterministic backend logic does.
+- Why MCP is used.
+- Why the AI agent cannot directly access MongoDB.
+- How the system handles missing ingredient and nutrition data.
+- Important design trade-offs.
+
+## 14. Roadmap and contribution
+
+Include a realistic roadmap based on incomplete or planned features.
+
+Add contribution instructions and license information only where supported by the repository.
+
+## 15. Visual quality requirements
+
+- Professional SaaS-style documentation.
+- Clean spacing and consistent headings.
+- GitHub-renderable Mermaid diagrams.
+- Technology logos and badges.
+- Useful tables.
+- Short paragraphs.
+- No excessive emojis.
+- No walls of text.
+- No fabricated screenshots or metrics.
+- No unnecessary repeated information.
+- Test all relative links and image paths.
+
+## STRICT RULES
+
+1. Inspect the complete existing repository first.
+2. Do not modify application source code.
+3. Do not modify APIs, MCP tools, database schemas or business logic.
+4. Do not invent features or claim unverified functionality.
+5. Do not expose credentials or secrets.
+6. Preserve accurate existing README information.
+7. Modify README.md only, unless an additional genuine screenshot or diagram asset is necessary.
+8. Do not create a second project or Git repository.
+
+## FINAL RESULT
+
+The README should make a technical evaluator understand within 30 seconds:
+
+- What Twiggy Genie does.
+- Why it uses AI and MCP.
+- How its architecture works.
+- Which technologies it uses.
+- How a developer can run it.
+
+Finally, validate Markdown and Mermaid syntax, inspect all links and report exactly what was changed.
