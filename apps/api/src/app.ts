@@ -9,6 +9,12 @@ import apiRouter from "./routes.js";
 
 export function createApp(): express.Express {
   const app = express();
+  const corsOrigin =
+    process.env.CORS_ORIGIN?.trim() ||
+    (process.env.NODE_ENV === "production" ? undefined : "http://localhost:5173");
+  if (!corsOrigin) {
+    throw new Error("CORS_ORIGIN is required in production.");
+  }
 
   app.disable("x-powered-by");
   app.use((request, response, next) => {
@@ -40,7 +46,7 @@ export function createApp(): express.Express {
   app.use(helmet());
   app.use(
     cors({
-      origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+      origin: corsOrigin,
     }),
   );
   app.use(express.json({ limit: "1mb" }));

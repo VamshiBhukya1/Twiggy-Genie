@@ -347,6 +347,13 @@ afterAll(async () => {
 });
 
 describe("authenticated Streamable HTTP MCP server", () => {
+  it("reports MCP server health without requiring a Commerce API token", async () => {
+    const response = await fetch(`${mcpUrl.replace(/\/mcp$/, "")}/health`);
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ status: "ok", service: "mcp-server" });
+  });
+
   it("returns exact spicy, price and delivery ETA dish matches over Streamable HTTP", async () => {
     const restaurant = await RestaurantModel.findOne({ id: "R004" }).lean().exec();
     const spicyDish = await DishModel.findOne({ id: "D0079", restaurant_id: "R004" }).lean().exec();

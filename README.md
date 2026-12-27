@@ -745,3 +745,83 @@ Add the project's chosen open-source license before publishing. Until a license 
 Built to bring conversational AI and real-world food commerce together through MCP.
 
 \<p align="center">   \<a href="[https://github.com/VamshiBhukya1/Twiggy-Genie](https://github.com/VamshiBhukya1/Twiggy-Genie)">     \<b>⭐ Explore Twiggy Genie on GitHub\</b>   \</a> \</p>
+
+## Production deployment configuration
+
+Deploy from the repository root so each provider can use the npm workspaces and root
+`package-lock.json`. The root [`render.yaml`](./render.yaml) defines separate Render Web Services for
+the Commerce API and MCP server. [`vercel.json`](./vercel.json) configures the Vite frontend build
+and SPA route fallback.
+
+### MongoDB Atlas
+
+1. Create an Atlas cluster and database user. Use the Atlas-provided connection string, replacing
+   only its username/password placeholders.
+2. In Atlas Network Access, allow the Render service's outbound IP ranges or the provider's
+   documented egress ranges. A workstation IP allowlist entry is not sufficient.
+3. Keep the connection string only in the Render API environment as `MONGODB_URI`; never add it to
+   Vercel or a `VITE_` variable.
+
+### Render services
+
+Create a Render Blueprint from this repository and its deployment branch. Keep each service's root
+directory at `.` (the repository root).
+
+| Service | Build command | Start command | Health check |
+| --- | --- | --- | --- |
+| Commerce API | `npm ci --include=dev && npm run build -w @twiggy/shared && npm run build -w @twiggy/database && npm run build -w @twiggy/api` | `npm run start -w @twiggy/api` | `/api/health` |
+| MCP Server | `npm ci --include=dev && npm run build -w @twiggy/shared && npm run build -w @twiggy/mcp-server` | `npm run start -w @twiggy/mcp-server` | `/health` |
+
+Both services bind to `0.0.0.0` and use Render's assigned `PORT`. The API health check responds
+while MongoDB is reconnecting; wait for its `database` field to report `connected` before testing
+commerce routes.
+
+Set these values in Render's environment dashboard:
+
+- **API:** `MONGODB_URI`, `CORS_ORIGIN`, `GEMINI_API_KEY`, and `MCP_URL`. Render generates
+  `JWT_SECRET`. Set `CORS_ORIGIN` to the final Vercel origin (scheme and hostname only) and set
+  `MCP_URL` to the MCP service HTTPS URL ending in `/mcp`.
+- **MCP:** `COMMERCE_API_BASE_URL` to the Commerce API HTTPS origin, with no path. `MCP_HOST` is
+  `0.0.0.0`; Render's `RENDER_EXTERNAL_HOSTNAME` is automatically used for host validation when
+  `MCP_ALLOWED_HOSTS` is unset. `MCP_ALLOWED_ORIGINS` is configured for hosted MCP Inspector; add
+  the exact origin for any other browser-based MCP client.
+- Optional API values: `GOOGLE_MAPS_GEOCODING_API_KEY`, `DELIVERY_SPEED_KMH`,
+  `MONGODB_DNS_SERVERS`, `MONGODB_SERVER_SELECTION_TIMEOUT_MS`, and `MONGODB_RETRY_DELAY_MS`.
+
+The root [`.env.example`](./.env.example) contains local-development placeholders. Production
+services set `NODE_ENV=production` and do not load local dotenv files. Never commit `.env` files or
+send secrets through chat.
+
+### Vercel frontend
+
+1. Import this GitHub repository into Vercel. Set **Root Directory** to `.` (the repository root).
+2. Use install command `npm ci --include=dev`, build command
+   `npm run build -w @twiggy/shared && npm run build -w @twiggy/web`, and output directory
+   `apps/web/dist`. These values are also in [`vercel.json`](./vercel.json).
+3. Set `VITE_API_BASE_URL` to the Commerce API origin, e.g.
+   `https://<api-service>.onrender.com`, without `/api`.
+4. Add the final Vercel origin to the Render API's `CORS_ORIGIN` and redeploy the API.
+
+Only public frontend configuration belongs in Vercel. Do not set MongoDB, Gemini, JWT, or other
+server secrets as `VITE_` variables.
+
+### Production verification and troubleshooting
+
+Before deploying, run `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run build`,
+and `npm test` from the repository root. After deploying:
+
+1. Check `https://<api-service>.onrender.com/api/health` until it reports
+   `"database":"connected"`.
+2. Check `https://<mcp-service>.onrender.com/health`, then connect an official MCP SDK client to
+   `/mcp` using a valid Commerce API Bearer token and verify `listTools` plus the eight commerce
+   tools. Authentication remains required on `/mcp`.
+3. Verify customer signup/login and a read-only restaurant search. Test chat only after Gemini,
+   MongoDB, and both service URLs are configured.
+4. Refresh `/restaurants`, `/cart`, and `/orders` directly on the Vercel domain to verify the SPA
+   fallback. Test cart persistence, order preview, and tracking with a test account; do not use
+   live order placement as a health check.
+
+Common issues: Atlas timeouts usually indicate an incorrect URI, database user, or Atlas IP
+allowlist; CORS requires an exact Vercel origin including `https://`; chat needs API `MCP_URL` and
+MCP `COMMERCE_API_BASE_URL` set to the other service's origin; and Vite environment changes require
+a new frontend build/deploy.

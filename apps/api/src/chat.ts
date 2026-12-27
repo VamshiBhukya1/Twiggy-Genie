@@ -695,7 +695,11 @@ export async function runGeminiChat(
   toolActivities: ChatToolActivity[];
 }> {
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const mcpUrl = process.env.MCP_URL?.trim() || "http://127.0.0.1:4001/mcp";
+  const configuredMcpUrl = process.env.MCP_URL?.trim();
+  if (!configuredMcpUrl && process.env.NODE_ENV === "production") {
+    throw new Error("MCP_URL is required in production.");
+  }
+  const mcpUrl = configuredMcpUrl || "http://127.0.0.1:4001/mcp";
 
   const savedUser = await UserModel.findById(user.id).select("preferences addresses").lean();
   if (!savedUser) throw new Error("The authenticated user profile is unavailable.");

@@ -164,6 +164,9 @@ export function createMcpApp(options: McpAppOptions = {}): express.Express {
 
   app.disable("x-powered-by");
   app.use(helmet());
+  app.get("/health", (_request, response) => {
+    response.json({ status: "ok", service: "mcp-server", timestamp: new Date().toISOString() });
+  });
   app.use(
     "/mcp",
     (request, response, next) => {

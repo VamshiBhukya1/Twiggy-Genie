@@ -83,8 +83,8 @@ function safeMongoDiagnostics(error: unknown): string {
 
 async function start(): Promise<void> {
   const app = createApp();
-  const server = app.listen(port, () => {
-    console.log(`Twiggy Genie API listening on http://localhost:${port}`);
+  const server = app.listen(port, "0.0.0.0", () => {
+    console.log(`Twiggy Genie API listening on port ${port}`);
   });
   let shuttingDown = false;
 
