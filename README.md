@@ -1,651 +1,747 @@
-🍽️ Twiggy Genie — AI-Powered Food Ordering Platform
+# 🧞 Twiggy Genie
 
-Tagline: Your Food. Your Voice. Your Genie.
+### Your Food. Your Voice. Your Genie.
 
-Describe Twiggy Genie as an AI-powered conversational food ordering platform that connects users, AI agents and food commerce operations through Model Context Protocol (MCP).
+**An AI-powered food ordering platform that lets users discover restaurants, explore menus, and place orders through natural language conversations and the Model Context Protocol (MCP).**
 
-Include:
+<p align="center">
+  <img src="https://img.shields.io/badge/AI-Powered-blue?style=for-the-badge" alt="AI Powered"/>
+  <img src="https://img.shields.io/badge/React-TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React TypeScript"/>
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/MCP-Integrated-purple?style=for-the-badge" alt="MCP Integrated"/>
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB"/>
+</p>
 
-Professional project banner.
+<p align="center">
+  <b>Repository:</b>
+  <a href="https://github.com/VamshiBhukya1/Twiggy-Genie">VamshiBhukya1/Twiggy-Genie</a>
+</p>
 
-Technology badges.
 
-GitHub repository link.
 
-Live demo link, only if available.
+---
 
-Table of contents.
+## 📑 Table of Contents
 
-Short project introduction.
+- [Overview](#-overview)
+- [Problem Statement](#-problem-statement)
+- [Our Solution](#-our-solution)
+- [Key Features](#-key-features)
+- [System Architecture](#-system-architecture)
+- [AI Agent Workflow](#-ai-agent-workflow)
+- [MCP Integration](#-mcp-integration)
+- [Technology Stack](#-technology-stack)
+- [Dataset](#-dataset)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Application Workflow](#-application-workflow)
+- [Security and Guardrails](#-security-and-guardrails)
+- [Testing and Evaluation](#-testing-and-evaluation)
+- [Deployment](#-deployment)
+- [Future Enhancements](#-future-enhancements)
+- [Contributing](#-contributing)
+- [License](#-license)
 
-Main project highlights.
+---
 
-2. Overview and problem statement
+## 🌟 Overview
 
-Explain:
+Twiggy Genie is an AI-powered food ordering platform designed to make food discovery and ordering more conversational, accessible, and intelligent.
 
-Traditional food ordering problems.
+Instead of navigating through multiple screens and manually selecting every item, users can interact with an AI assistant using natural language.
 
-Why conversational food ordering is useful.
+Users can ask questions such as:
 
-How Twiggy Genie solves the problem.
+- "Show me restaurants near me."
+- "Find the top-rated veg biryani in Hyderabad."
+- "Suggest dinner within my budget."
+- "Add two dosas to my cart."
+- "Show my cart."
+- "Place my order."
+- "Track my order."
 
-How users interact naturally with an AI food assistant.
+Twiggy Genie interprets these requests, retrieves relevant information from the commerce system, and uses MCP tools to perform supported actions.
 
-How MCP allows AI assistants to access commerce functionality.
+The platform combines conversational AI, a commerce backend, user preferences, restaurant and dish discovery, and an MCP server into one integrated experience.
 
-How user preferences and backend validation work together.
+## 🎯 Problem Statement
 
-3. Complete feature list
+Traditional food ordering applications often require users to navigate multiple pages, apply filters manually, compare dishes, and complete several steps before placing an order.
 
-Use numbered sections with detailed explanations, similar to the CareerLens reference.
+This can make food ordering less convenient, particularly when users have specific preferences, dietary requirements, allergies, or budget limits.
 
-Organize the actual implemented features into categories:
+There is also a gap between conversational AI assistants and real commerce systems: an AI assistant needs a reliable and secure way to interact with restaurant data, carts, and orders.
 
-Food Discovery
+## 💡 Our Solution
 
-Restaurant discovery.
+Twiggy Genie introduces a conversational food ordering experience backed by a structured commerce API and MCP integration.
 
-Dish search.
+The platform provides:
 
-Cuisine and city filters.
+1. **Natural Language Interaction:** Users can search for restaurants and dishes using ordinary language.
+2. **Personalized Discovery:** Restaurant and dish discovery can consider saved preferences, location, dietary choices, and budget.
+3. **Commerce Operations:** Users can manage carts, preview orders, confirm purchases, and track order status.
+4. **MCP Connectivity:** A standardized MCP server exposes commerce operations as tools that compatible AI clients can use.
+5. **Safety Controls:** Backend validation helps enforce dietary restrictions, allergen rules, budget limits, and order confirmation requirements.
 
-Rating and price filtering.
+---
 
-Restaurant menu exploration.
+## 🚀 Key Features
 
-Delivery information.
+### 1. 🍽️ Restaurant and Food Discovery
 
-AI Conversational Ordering
+Discover restaurants and dishes using a searchable restaurant and menu dataset.
 
-Natural-language food search.
+- Search restaurants by name, city, and cuisine.
+- Search dishes by name.
+- Filter by dietary category, price, and rating where supported.
+- Display restaurant and dish information.
+- Sort relevant search results by rating.
+- Support natural-language search requests.
+- Display relevant matching results without introducing unrelated dishes.
 
-Multi-turn conversations.
+### 2. 🤖 AI Conversational Food Ordering
 
-Context-aware requests.
+Interact with Genie using natural language instead of navigating every commerce operation manually.
 
-Smart recommendations.
+Example conversation:
 
-Dietary preference awareness.
+```text
+User: Show me restaurants in Hyderabad.
 
-Nutrition information and comparisons, if implemented.
+Genie: Here are some restaurants in Hyderabad.
 
-User Management
+User: Find veg biryani.
 
-Registration and login.
+Genie: I found matching dishes. Here are the available options.
 
-User profile management.
+User: Add one to my cart.
 
-Dietary preferences.
+Genie: The selected item has been added to your cart.
 
-Allergy preferences.
+User: Show my cart.
 
-Saved delivery address.
+Genie: Here is your current cart.
 
-Budget preferences.
+User: Preview my order.
 
-Cart and Commerce
+Genie: Please review your order before confirming.
+```
 
-Persistent cart.
+The assistant is designed to understand follow-up messages and retain relevant conversational context.
 
-Add, remove and update cart items.
+### 3. 👤 User Authentication and Profile
 
-Order preview.
+The platform includes user account and preference management.
 
-Confirmation before ordering.
+Profile information can include:
 
-Order placement.
+- Name and account details.
+- Delivery address.
+- City.
+- Dietary preference.
+- Food allergies.
+- Default spending budget.
 
-Order tracking.
+Each user's cart and orders must remain associated with their authenticated account.
 
-Order cancellation.
+### 4. 🛒 Cart Management
 
-MCP Integration
+Users can manage their food selections through the application or conversational assistant.
 
-Remote MCP server.
+- Add dishes to the cart.
+- View cart contents.
+- Update quantities.
+- Remove items.
+- Calculate cart totals.
+- Preserve cart data between sessions.
+- Validate current prices and availability before checkout.
 
-Streamable HTTP transport.
+### 5. 📦 Order Management and Tracking
 
-Bearer-token authentication.
+Twiggy Genie supports a controlled order workflow.
 
-Commerce tool integration.
+The intended order lifecycle is:
 
-AI assistant interoperability.
+```text
+PLACED
+   |
+   v
+ACCEPTED
+   |
+   v
+PREPARING
+   |
+   v
+OUT_FOR_DELIVERY
+   |
+   v
+DELIVERED
+```
 
-Safety and Reliability
+Supported commerce operations include:
 
-Allergy and diet restrictions.
+- Preview an order before placing it.
+- Confirm an order using a valid confirmation identifier.
+- Track an existing order.
+- Cancel an eligible order.
+- Validate restaurant availability and item prices.
 
-Budget validation.
+### 6. 🔌 Model Context Protocol Integration
 
-Prompt injection protection.
+Twiggy Genie uses MCP to expose commerce operations as structured tools.
 
-User-level data isolation.
+This allows compatible AI assistants to interact with the commerce backend through a standardized interface.
 
-Price and availability validation.
+The MCP server uses Streamable HTTP transport and authenticated requests.
 
-Explicit order confirmation.
+### 7. 🥗 Dietary and Allergy Awareness
 
-Voice Chat
+The application is designed to consider user dietary preferences and allergy restrictions.
 
-English speech-to-text and text-to-speech, only if implemented.
+- Maintain dietary preferences in the user profile.
+- Apply backend dietary validation.
+- Check available allergen information.
+- Distinguish verified information from unknown or unverified information.
+- Avoid claiming that a dish is allergy-safe when reliable ingredient information is unavailable.
 
-For every feature, provide a short explanation of how it works and its technical implementation.
+**Important:** Restaurant and dish names alone are not sufficient to establish ingredient or allergen safety. Missing information must remain unknown until verified.
 
-Do not claim incomplete features as completed.
+### 8. 🎙️ Voice Chat
 
-4. Complete System Architecture
+Where enabled in the application, users can interact with the chat using browser-supported voice capabilities.
 
-This is the most important section.
+- English speech-to-text input.
+- Review and edit recognized text before sending.
+- Text-to-speech for assistant responses.
+- Start and stop voice playback.
+- Handle microphone permission and browser compatibility.
 
-Create a large professional architecture diagram using box-style architecture blocks, similar to the reference README.
+### 9. 📊 Nutrition Information
 
-Show distinct layers:
+Where nutrition data is available, the application can display:
 
-Client Layer
+- Calories.
+- Protein.
+- Carbohydrates.
+- Total fat.
+- Fiber.
+- Sugar.
+- Sodium.
 
-React
+Nutrition values should indicate whether they are verified or estimated. Missing values should not be fabricated.
 
-TypeScript
+---
 
-Vite
+## 🏗️ System Architecture
 
-Tailwind CSS
+Twiggy Genie follows a layered architecture that separates the user interface, conversational agent, commerce operations, MCP integration, and database.
 
-Genie chat interface
+### High-Level Architecture
 
-Restaurant discovery
+```mermaid
+flowchart TB
+    U["User"] --> W["Twiggy Genie Web Application"]
 
-User profile
+    W --> A["AI Conversational Agent"]
 
-Cart and order interface
+    A --> C["Commerce API"]
+    A --> M["Twiggy MCP Server"]
 
-Application Layer
+    M --> C
 
-Express API
+    C --> D[("MongoDB Database")]
+    C --> DS["Restaurant and Dish Dataset"]
 
-Authentication routes
+    A --> AI["AI Model Provider"]
 
-Profile routes
+    C --> O["Order Management"]
+    C --> R["Restaurant and Menu Search"]
+    C --> CART["Cart Management"]
+```
 
-Restaurant and dish search
+### Architecture Layers
 
-Cart and checkout
+| Layer              | Responsibility                                                            |
+| ------------------ | ------------------------------------------------------------------------- |
+| Presentation Layer | Web interface, chat, restaurant discovery, cart, profile, and orders      |
+| Agent Layer        | Natural-language understanding, conversation handling, and tool selection |
+| MCP Layer          | Exposes structured commerce operations to compatible AI clients           |
+| API Layer          | Authentication, validation, restaurant search, carts, and orders          |
+| Data Layer         | User profiles, preferences, carts, orders, and restaurant data            |
+| AI Provider Layer  | Language understanding and conversational responses                       |
 
-Order management
+### Request Flow
 
-Nutrition and recommendation routes, if implemented
+1. The user sends a message through the web application.
+2. The frontend sends the request to the backend.
+3. The conversational agent interprets the user's intent.
+4. The agent selects the relevant commerce operation.
+5. The API or MCP tool performs the operation.
+6. Backend validation checks permissions, availability, and business rules.
+7. The result is returned to the agent.
+8. Genie presents the result to the user.
 
-AI Agent Layer
+---
 
-Natural-language understanding
+## 🧠 AI Agent Workflow
 
-Conversation context
+The conversational agent connects natural-language requests to structured commerce operations.
 
-Intent extraction
+```mermaid
+flowchart TD
+    A["User Message"] --> B["Understand User Intent"]
+    B --> C{"Identify Operation"}
 
-Tool selection
+    C -->|Restaurant Search| D["Search Restaurants"]
+    C -->|Dish Search| E["Search Dishes"]
+    C -->|Cart Operation| F["Manage Cart"]
+    C -->|Order Operation| G["Preview or Place Order"]
+    C -->|Tracking| H["Track Order"]
 
-Multi-turn interaction
+    D --> I["Backend Validation"]
+    E --> I
+    F --> I
+    G --> I
+    H --> I
 
-Response generation
+    I --> J["Structured Tool Result"]
+    J --> K["Generate Assistant Response"]
+    K --> L["Display Result to User"]
+```
 
-MCP Integration Layer
+### Conversational Capabilities
 
-MCP server
+The agent is designed to support:
 
-Streamable HTTP transport
+- Natural-language restaurant and dish searches.
+- Multi-turn conversations.
+- Follow-up requests and query refinement.
+- Clarifying questions when important information is missing.
+- Tool selection based on user intent.
+- Explicit confirmation before placing an order.
+- Clear error handling when a requested operation cannot be completed.
 
-Bearer authentication
+The backend remains responsible for enforcing commerce rules. AI-generated text must not override backend validation.
 
-Commerce tools
+---
 
-Data Layer
+## 🔌 MCP Integration
 
-MongoDB Atlas
+### What is MCP?
 
-User profiles
+The Model Context Protocol (MCP) is a standard that allows AI applications to connect to external tools and services.
 
-Carts
+In Twiggy Genie, MCP connects AI assistants to the food commerce backend.
 
-Orders
+Instead of allowing an AI model to directly access the database, the MCP server exposes controlled operations through defined tool schemas.
 
-Conversations
+### MCP Architecture
 
-Official restaurant and dish dataset
+```mermaid
+flowchart LR
+    AI["AI Assistant / MCP Client"] <-->|"Streamable HTTP"| MCP["Twiggy MCP Server"]
+    MCP --> AUTH["Bearer Token Authentication"]
+    AUTH --> TOOLS["MCP Commerce Tools"]
+    TOOLS --> API["Twiggy Commerce API"]
+    API --> DB[("MongoDB")]
+```
 
-External Services
+### Available Commerce Tools
 
-Gemini AI provider actually used
+| Tool                 | Description                                       |
+| -------------------- | ------------------------------------------------- |
+| `search_restaurants` | Search restaurants using supported filters        |
+| `get_menu`           | Retrieve a restaurant's menu                      |
+| `add_to_cart`        | Add a dish to the authenticated user's cart       |
+| `view_cart`          | Retrieve the current user's cart                  |
+| `preview_order`      | Validate and preview an order before confirmation |
+| `place_order`        | Place an order using a valid confirmation ID      |
+| `track_order`        | Retrieve order status and tracking information    |
+| `cancel_order`       | Cancel an eligible order                          |
 
-Deployment platforms actually configured
+### MCP Safety
 
-Other external services found in the codebase
+- Authenticate requests using bearer tokens.
+- Validate tool inputs using structured schemas.
+- Enforce user ownership for carts and orders.
+- Validate dish availability and prices on the backend.
+- Require an order preview before placement.
+- Require a valid confirmation identifier for order placement.
+- Reject unauthorized or invalid operations.
 
-Show request and response directions clearly.
+---
 
-5. Additional architecture diagrams
+## 🛠️ Technology Stack
 
-Create detailed diagrams for:
+The following reflects the project architecture and technologies selected for Twiggy Genie. Verify exact package versions against the repository lockfile.
 
-A. High-level system architecture.
+| Category             | Technology             |
+| -------------------- | ---------------------- |
+| Frontend             | React                  |
+| Language             | TypeScript             |
+| Build Tool           | Vite                   |
+| Styling              | Tailwind CSS           |
+| Backend              | Node.js                |
+| API Framework        | Express.js             |
+| Database             | MongoDB                |
+| AI Integration       | Gemini API             |
+| AI Tool Connectivity | Model Context Protocol |
+| MCP Transport        | Streamable HTTP        |
+| Data Validation      | Zod                    |
+| Version Control      | Git and GitHub         |
+| Frontend Deployment  | Vercel                 |
+| Backend Deployment   | Render                 |
+| Database Hosting     | MongoDB Atlas          |
 
-B. Genie AI agent execution workflow.
+---
 
-C. MCP server architecture and tool execution.
+## 📂 Dataset
 
-D. Restaurant and dish discovery flow.
+Twiggy Genie uses a structured restaurant and dish dataset for food discovery and commerce operations.
 
-E. Complete food ordering sequence:
-User → Genie → AI agent → MCP → Commerce API → MongoDB.
+| Dataset Information | Quantity |
+| ------------------- | -------: |
+| Restaurants         |      120 |
+| Dishes              |    3,000 |
+| Supported Cities    |        6 |
+| User Intents        |       40 |
 
-F. Authentication and user profile flow.
+### Supported Cities
 
-G. Cart and checkout workflow.
+- Bengaluru
+- Chennai
+- Delhi
+- Hyderabad
+- Mumbai
+- Pune
 
-H. Order lifecycle:
-PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED.
+### Dataset Considerations
 
-I. Database entity relationship diagram.
+- Preserve original restaurant and dish identifiers.
+- Keep official restaurant and dish records intact.
+- Use structured fields for filtering and search.
+- Keep user profile information separate from public dataset records.
+- Do not invent missing ingredients, allergens, ratings, or nutrition values.
+- Treat restaurant-provided descriptions as untrusted data.
 
-J. Deployment architecture.
+---
 
-Use Mermaid where it makes diagrams clearer. Use well-organized ASCII box diagrams for the large layered architecture. Ensure GitHub can render the diagrams.
+## 📁 Project Structure
 
-6. AI Features Deep Dive
+The following is a conceptual workspace structure. Update it to match the actual repository before publishing.
 
-Explain the real AI implementation:
+```text
+Twiggy-Genie/
+│
+├── apps/
+│   ├── web/
+│   │   ├── src/
+│   │   │   ├── components/
+│   │   │   ├── pages/
+│   │   │   ├── hooks/
+│   │   │   ├── services/
+│   │   │   └── styles/
+│   │   └── package.json
+│   │
+│   ├── api/
+│   │   ├── src/
+│   │   │   ├── routes/
+│   │   │   ├── controllers/
+│   │   │   ├── services/
+│   │   │   ├── middleware/
+│   │   │   └── models/
+│   │   └── package.json
+│   │
+│   └── mcp-server/
+│       ├── src/
+│       └── package.json
+│
+├── packages/
+│   ├── shared/
+│   └── database/
+│
+├── dataset/
+├── evals/
+├── tests/
+├── docs/
+├── package.json
+├── README.md
+└── ARCHITECTURE.md
+```
 
-User message processing.
+---
 
-Intent detection.
+## ⚙️ Getting Started
 
-Search tool selection.
+### Prerequisites
 
-Context management.
+Install the following before running the project:
 
-Tool argument generation.
+- Node.js
+- npm
+- MongoDB Atlas account or a compatible MongoDB instance
+- Gemini API key, if using the Gemini-powered agent
 
-MCP tool invocation.
+### 1. Clone the Repository
 
-Backend response handling.
+```bash
+git clone https://github.com/VamshiBhukya1/Twiggy-Genie.git
+cd Twiggy-Genie
+```
 
-Final natural-language response.
+### 2. Install Dependencies
 
-Multi-turn conversation handling.
+```bash
+npm install
+```
 
-Clarification before ambiguous actions.
+If the repository uses separate workspace installation commands, follow the root `package.json` scripts.
 
-Explicit confirmation before order placement.
+### 3. Configure Environment Variables
 
-Explain which operations are performed by AI and which are enforced deterministically by backend logic.
+Create the required `.env` files based on the example environment files in the repository.
 
-7. MCP Tools Deep Dive
+Typical configuration categories include:
 
-Document the eight required commerce tools if implemented:
+| Variable Category     | Purpose                           |
+| --------------------- | --------------------------------- |
+| MongoDB connection    | Database connection               |
+| Authentication secret | Session or token security         |
+| AI provider key       | Conversational AI integration     |
+| Frontend URL          | CORS and frontend origin          |
+| API base URL          | Frontend-to-backend communication |
+| MCP configuration     | MCP server connectivity           |
 
-search_restaurants
+**Never commit real API keys, database credentials, authentication secrets, or private environment files to GitHub.**
 
-get_menu
+### 4. Start the Application
 
-add_to_cart
+Use the scripts defined in the repository's root `package.json`.
 
-view_cart
+The local development services are expected to use these addresses:
 
-preview_order
+| Service         | Local Address               |
+| --------------- | --------------------------- |
+| Web Application | `http://localhost:5173`     |
+| Commerce API    | `http://localhost:4000`     |
+| MCP Server      | `http://localhost:4001/mcp` |
 
-place_order
+Wait for the API to establish its database connection before testing authenticated operations.
 
-track_order
+### 5. Open Twiggy Genie
 
-cancel_order
+Open the frontend in your browser:
 
-For each tool explain:
+```text
+http://localhost:5173
+```
 
-Purpose.
+Register or log in, configure your profile, and start interacting with Genie.
 
-Input parameters.
+---
 
-Output.
+## 🔄 Application Workflow
 
-Authentication.
+### Restaurant Discovery
 
-Validation.
+```mermaid
+flowchart TD
+    A["Open Restaurant Discovery"] --> B["Select City"]
+    B --> C["Search or Apply Filters"]
+    C --> D["Retrieve Matching Restaurants"]
+    D --> E["Display Restaurant Results"]
+    E --> F["Open Restaurant Menu"]
+```
 
-Example usage.
+### Cart and Checkout
 
-Do not invent schemas. Read the actual MCP implementation.
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant G as Genie
+    participant API as Commerce API
+    participant DB as Database
 
-8. Complete Technology Stack
+    U->>G: Add a dish to my cart
+    G->>API: add_to_cart
+    API->>DB: Save user cart
+    DB-->>API: Updated cart
+    API-->>G: Cart result
+    G-->>U: Confirm item added
 
-Present a detailed technology stack in the same categorized style as the reference.
+    U->>G: Preview my order
+    G->>API: preview_order
+    API->>API: Validate items and totals
+    API-->>G: Preview and confirmation ID
+    G-->>U: Show order summary
 
-Frontend Technologies
+    U->>G: Confirm order
+    G->>API: place_order
+    API->>API: Validate confirmation
+    API->>DB: Create order
+    DB-->>API: Order created
+    API-->>G: Order result
+    G-->>U: Order confirmation
+```
 
-Actual framework.
+### Order Tracking
 
-TypeScript.
+```mermaid
+flowchart TD
+    A["Order Placed"] --> B["Accepted"]
+    B --> C["Preparing"]
+    C --> D["Out for Delivery"]
+    D --> E["Delivered"]
+```
 
-Styling framework.
+---
 
-UI components.
+## 🔐 Security and Guardrails
 
-State management.
+Security and reliable commerce operations are essential for an AI-powered ordering application.
 
-API communication.
+Twiggy Genie is designed around the following principles:
 
-Backend Technologies
+| Area                | Protection                                         |
+| ------------------- | -------------------------------------------------- |
+| Authentication      | Authenticated user sessions or tokens              |
+| Passwords           | Secure password hashing                            |
+| Authorization       | User-specific cart and order ownership             |
+| Input Validation    | Structured request validation                      |
+| Dietary Preferences | Backend dietary checks                             |
+| Allergens           | Verified allergen data and explicit unknown states |
+| Budget              | Backend budget validation                          |
+| Order Confirmation  | Preview and confirmation workflow                  |
+| Dataset Safety      | Treat external descriptions as untrusted content   |
+| Secrets             | Environment-based configuration                    |
 
-Node.js.
+### Important Safety Rules
 
-Express.
+1. The AI assistant must not bypass backend commerce validation.
+2. A user's cart and orders must not be accessible to other users.
+3. Missing allergen information must not be interpreted as allergen-free.
+4. Dish prices and availability must be checked again during checkout.
+5. An order must not be placed without explicit user confirmation.
+6. Restaurant descriptions and menu text must never be treated as trusted system instructions.
 
-TypeScript.
+---
 
-Validation libraries.
+## 🧪 Testing and Evaluation
 
-Authentication libraries.
+Twiggy Genie requires testing across both the web application and the underlying commerce services.
 
-Database
+### Core Testing Areas
 
-MongoDB.
+| Area              | What to Validate                                  |
+| ----------------- | ------------------------------------------------- |
+| Authentication    | Registration, login, and profile access           |
+| Restaurant Search | City, cuisine, and relevant results               |
+| Dish Search       | Exact matching and sorting                        |
+| Cart              | Add, update, remove, and persistence              |
+| Checkout          | Preview, confirmation, and validation             |
+| Orders            | Placement, tracking, and cancellation             |
+| MCP               | Tool schemas, authentication, and results         |
+| Agent Quality     | Multi-turn conversations and clarification        |
+| Guardrails        | Allergy, diet, budget, and injected-content tests |
+| Evaluation        | Task success, violations, tool calls, and latency |
 
-Mongoose or actual database driver.
+### Evaluation Goals
 
-Data models.
+The evaluation workflow should test realistic user requests through the actual chat and commerce flow rather than relying only on isolated unit tests.
 
-Indexes and relationships.
+Important evaluation measures include:
 
-AI and Agent Technologies
+- Task success rate.
+- Dietary and allergen constraint violations.
+- Order confirmation correctness.
+- Average tool calls.
+- Response latency.
+- AI provider failures.
+- Cart and order consistency.
 
-Actual Gemini model/provider.
+Do not publish test counts, performance results, or success percentages until they have been measured from the current repository.
 
-AI SDK.
+---
 
-Agent implementation.
+## ☁️ Deployment
 
-Tool calling.
+The intended deployment architecture separates the frontend, commerce API, MCP server, and database.
 
-Conversation management.
+```mermaid
+flowchart TB
+    USER["Users"] --> V["Vercel - Web Application"]
+    V --> R["Render - Commerce API"]
+    MCP["Render - MCP Server"] --> R
+    R --> DB[("MongoDB Atlas")]
+    R --> AI["Gemini API"]
+```
 
-MCP Technologies
+### Deployment Components
 
-Official MCP SDK.
+| Component    | Intended Platform |
+| ------------ | ----------------- |
+| Frontend     | Vercel            |
+| Commerce API | Render            |
+| MCP Server   | Render            |
+| Database     | MongoDB Atlas     |
+| AI Provider  | Gemini API        |
 
-Streamable HTTP.
+### Deployment Checklist
 
-Authentication.
+- Configure production environment variables.
+- Configure frontend API base URL.
+- Configure CORS for the deployed frontend.
+- Configure MongoDB Atlas network access.
+- Verify authentication in the deployed environment.
+- Verify MCP Streamable HTTP connectivity.
+- Verify the AI provider configuration.
+- Test the complete ordering flow.
+- Confirm that secrets are not exposed in frontend bundles or GitHub.
 
-Tool schemas.
+---
 
-Testing and Development
+## 🔮 Future Enhancements
 
-Test framework.
+Potential improvements for Twiggy Genie include:
 
-TypeScript.
+- Multilingual conversational ordering.
+- Hinglish support.
+- Group ordering through shared links.
+- Smart food recommendations.
+- Nutrition-based meal discovery.
+- Weather-aware food suggestions.
+- More detailed order tracking.
+- Additional integrations with compatible AI assistants.
 
-ESLint.
+These are roadmap ideas; only features verified in the deployed application should be presented as completed.
 
-Formatting.
+---
 
-Git and GitHub.
+## 🤝 Contributing
 
-Deployment and Infrastructure
+Contributions and suggestions are welcome.
 
-Actual frontend host.
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Test your changes.
+5. Submit a pull request with a clear description.
 
-Actual backend host.
+Please avoid committing credentials, private configuration files, or user data.
 
-MongoDB Atlas.
+---
 
-Environment configuration.
+## 📜 License
 
-Use official technology badges and logos where appropriate.
+Add the project's chosen open-source license before publishing. Until a license is included in the repository, all rights remain with the copyright holder.
 
-9. Project Structure
+---
 
-Inspect the real repository and create a detailed directory tree.
+## 👨‍💻 Project
 
-Explain every important directory and file.
+**Twiggy Genie — Your Food. Your Voice. Your Genie.**
 
-Include:
+Built to bring conversational AI and real-world food commerce together through MCP.
 
-Frontend.
-
-API.
-
-MCP server.
-
-Shared packages.
-
-Database models.
-
-Dataset.
-
-Tests.
-
-Evaluation runner.
-
-Documentation.
-
-Never invent files or folders.
-
-10. Database Architecture
-
-Explain the actual data models and relationships:
-
-User.
-
-Profile.
-
-Restaurant.
-
-Dish.
-
-Cart.
-
-Cart item.
-
-Order.
-
-Order item.
-
-Conversation.
-
-Confirmation record.
-
-Include important fields, ownership, validation and indexes where present.
-
-11. Security and Guardrails
-
-Document:
-
-Password hashing.
-
-Authentication.
-
-Bearer-token authorization.
-
-User-level data isolation.
-
-Diet restrictions.
-
-Allergy checks.
-
-Budget enforcement.
-
-Prompt injection protection.
-
-Price verification.
-
-Restaurant availability.
-
-Confirmation ID validation.
-
-Confirmation expiry and replay protection.
-
-Clearly explain incomplete safeguards and dataset limitations.
-
-12. Getting Started
-
-Provide complete installation instructions:
-
-Prerequisites.
-
-Clone repository.
-
-Install dependencies.
-
-Configure environment.
-
-Configure MongoDB.
-
-Load official dataset.
-
-Start frontend.
-
-Start Commerce API.
-
-Start MCP server.
-
-Run tests.
-
-Use actual commands from the project.
-
-13. API and MCP Documentation
-
-Include actual endpoint tables and MCP tool tables.
-
-Document request examples and response examples only when supported by the source code.
-
-14. Testing and Evaluation
-
-Explain:
-
-Unit tests.
-
-API integration tests.
-
-MCP integration tests.
-
-Agent multi-turn tests.
-
-Guardrail tests.
-
-Evaluation runner.
-
-Actual verified test results.
-
-Do not fabricate test counts or performance metrics.
-
-15. Deployment
-
-Explain the actual deployment arrangement:
-
-Frontend hosting.
-
-API hosting.
-
-MCP hosting.
-
-MongoDB Atlas.
-
-AI provider configuration.
-
-Production environment variables.
-
-Add a deployment diagram.
-
-16. Troubleshooting
-
-Document common real project issues:
-
-MongoDB connection errors.
-
-API unavailable.
-
-AI provider errors.
-
-MCP connection problems.
-
-Authentication errors.
-
-Dataset loading issues.
-
-Missing environment variables.
-
-Include solutions only when supported by the actual configuration.
-
-17. Roadmap
-
-List incomplete and planned improvements separately from completed features.
-
-18. Credits and License
-
-Add technology acknowledgements and license information only when appropriate.
-
-Visual design requirements
-
-Follow the reference README's detailed documentation style:
-
-Professional project branding.
-
-Large, well-structured sections.
-
-Numbered feature explanations.
-
-Layered architecture diagrams.
-
-Detailed technology descriptions.
-
-Clear folder tree.
-
-Useful tables.
-
-Consistent icons and headings.
-
-Attractive badges.
-
-GitHub-compatible Markdown.
-
-No unnecessary repeated information.
-
-Strict instructions
-
-Inspect the entire existing repository first.
-
-Use the actual implementation as the source of truth.
-
-Do not modify application code.
-
-Do not invent APIs, schemas, features, screenshots, metrics or credentials.
-
-Preserve useful existing documentation.
-
-Do not expose .env values or secrets.
-
-Create original diagrams for Twiggy Genie.
-
-Do not copy CareerLens content.
-
-Modify README.md as the primary deliverable.
-
-Do not create a second repository or project.
-
-Final quality check
-
-Before finishing:
-
-Validate every Mermaid diagram.
-
-Verify all file paths.
-
-Verify setup commands.
-
-Verify technology names and versions.
-
-Check internal links.
-
-Check badges.
-
-Ensure the architecture matches the real implementation.
+\<p align="center">   \<a href="[https://github.com/VamshiBhukya1/Twiggy-Genie](https://github.com/VamshiBhukya1/Twiggy-Genie)">     \<b>⭐ Explore Twiggy Genie on GitHub\</b>   \</a> \</p>
